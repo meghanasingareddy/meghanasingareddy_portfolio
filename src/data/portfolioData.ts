@@ -49,7 +49,7 @@ export const profileInfo = {
   role: "AI/ML Engineer & Full-Stack Developer",
   degree: "B.Tech CSE — AI & Machine Learning",
   status: "Open to AI/ML & SWE Internships",
-  email: "meghanasingareddy@gmail.com",
+  email: "singareddymeghanareddy@gmail.com",
   github: "https://github.com/meghanasingareddy",
   leetcode: "https://leetcode.com/u/meghanasingareddy/",
   linkedin: "https://www.linkedin.com/in/meghana-reddy-singareddy-030527292/",

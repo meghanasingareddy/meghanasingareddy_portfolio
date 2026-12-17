@@ -53,9 +53,6 @@ export const About = () => {
           {/* Left Narrative */}
           <div className="lg:col-span-5 reveal">
             <div className="section-label">About</div>
-            <h2 className="h-display mb-6">
-              Engineering <span className="text-[var(--olive)]">with clarity</span>
-            </h2>
 
             <div className="space-y-4 text-[var(--fg-2)] text-sm sm:text-[0.97rem] leading-[1.75]">
               {profileInfo.bioParagraphs.map((para, i) => (
