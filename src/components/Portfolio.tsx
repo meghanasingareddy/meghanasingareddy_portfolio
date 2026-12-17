@@ -1,98 +1,188 @@
 import { useState, useEffect } from "react";
-import { ArrowUpRight, Github, ExternalLink, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github, X, BarChart3 } from "lucide-react";
+import { projectsData, type ProjectItem } from "@/data/portfolioData";
 
-interface Project {
-  id: string;
-  number: string;
-  title: string;
-  tagline: string;
-  overview: string;
-  problem: string;
-  solution: string;
-  features: string[];
-  tech: string[];
-  github: string;
-  live?: string;
-  image: string;
+const categories = [
+  "All",
+  "Computer Vision",
+  "AI & Security",
+  "Full-Stack & Data",
+  "Mobile / P2P",
+] as const;
+
+const DataDockPreview = () => (
+  <div className="w-full h-full flex flex-col justify-between p-6 bg-[var(--bg-elevated)] text-[var(--fg)] select-none">
+    <div className="flex items-center justify-between">
+      <div className="flex items-center gap-2 font-mono text-xs text-[var(--olive)]">
+        <BarChart3 size={15} />
+        <span>DataDock · Statathon</span>
+      </div>
+      <span className="font-mono text-[11px] text-[var(--fg-3)]">EDA Pipeline</span>
+    </div>
+
+    <div className="flex items-end gap-2 h-28 pt-4">
+      {[34, 62, 48, 84, 68, 92, 58, 76, 52, 86].map((h, idx) => (
+        <div
+          key={idx}
+          className="flex-1 rounded-t"
+          style={{
+            height: `${h}%`,
+            backgroundColor: idx % 2 === 0 ? "var(--olive)" : "var(--olive-border)",
+          }}
+        />
+      ))}
+    </div>
+
+    <div className="font-mono text-[11px] text-[var(--fg-3)] pt-2 border-t border-[var(--border-c)]">
+      Python · Pandas · Matplotlib · Seaborn
+    </div>
+  </div>
+);
+
+interface ProjectPinCardProps {
+  proj: ProjectItem;
+  isFeaturedFirst: boolean;
+  onSelect: (proj: ProjectItem) => void;
 }
 
-const projects: Project[] = [
-  {
-    id: "p1",
-    number: "01",
-    title: "CleaRoute",
-    tagline: "Computer Vision Road Analysis",
-    image: "/projects/clearoute.png",
-    overview: "Real-time pothole detection system utilizing YOLOv8 object detection. Includes a full pipeline from custom dataset annotation to evaluation.",
-    problem: "Manual road surface inspection is inefficient and costly, while existing automated solutions lacked the accuracy needed for real-time deployment.",
-    solution: "Trained a custom YOLOv8 model on annotated road datasets, integrating video preprocessing pipelines to optimize detection accuracy in varying conditions.",
-    features: [
-      "Real-time YOLOv8 object detection",
-      "Custom video frame extraction pipeline",
-      "Automated dataset annotation workflow",
-      "Performance evaluation and optimization"
-    ],
-    tech: ["Python", "Computer Vision", "YOLOv8", "Machine Learning"],
-    github: "https://github.com/meghanasingareddy/Clearoute",
-  },
-  {
-    id: "p2",
-    number: "02",
-    title: "SecureFL Guard",
-    tagline: "AI-powered Network Security",
-    image: "/projects/securefl.png",
-    overview: "A centralized ML-based intrusion detection system for federated learning in IIoT environments. Designed to identify Sybil-based collusion attacks.",
-    problem: "Federated learning models in Industrial IoT are highly vulnerable to adversarial nodes collaborating to poison the global model via Sybil attacks.",
-    solution: "Developed a centralized monitoring layer that analyzes network traffic signatures and behavioral patterns, using ML classifiers to quarantine malicious nodes before aggregation.",
-    features: [
-      "Machine learning traffic pattern analysis",
-      "Sybil node detection and quarantine protocol",
-      "Django-based monitoring dashboard",
-      "Real-time threat alerting system"
-    ],
-    tech: ["Python", "Machine Learning", "Django", "Network Security"],
-    github: "https://github.com/meghanasingareddy/SCA-Sybil-based-Collusion-Attacks",
-  },
-  {
-    id: "p3",
-    number: "03",
-    title: "MindMate",
-    tagline: "AI Wellness Platform",
-    image: "/projects/mindmate.png",
-    overview: "An AI-focused mental wellness application offering users a secure, judgment-free space to express emotions with intelligent conversational support.",
-    problem: "Access to private, immediately available emotional support is limited. Users needed a safe digital environment for guided emotional expression.",
-    solution: "Built a full-stack platform combining secure user authentication with AI-driven supportive conversations and mood tracking in a calming UI.",
-    features: [
-      "AI conversational support agent",
-      "Secure user authentication (Supabase)",
-      "Real-time mood tracking and journaling",
-      "Accessible and minimal UI design"
-    ],
-    tech: ["React", "TypeScript", "Vite", "Supabase", "AI"],
-    github: "https://github.com/meghanasingareddy/MindMate",
-  },
-  {
-    id: "p4",
-    number: "04",
-    title: "Chatridge",
-    tagline: "P2P Offline Messaging",
-    image: "/projects/chatridge.jpg",
-    overview: "A mobile application enabling real-time peer-to-peer communication without relying on internet connectivity.",
-    problem: "In network-constrained environments or disaster zones, traditional cloud-based messaging applications completely fail.",
-    solution: "Leveraged local network protocols to discover nearby devices and establish direct P2P connections for seamless offline messaging.",
-    features: [
-      "Offline-first P2P architecture",
-      "Local device discovery",
-      "Real-time message synchronization",
-      "Cross-platform mobile support"
-    ],
-    tech: ["Flutter", "Mobile Development", "Real-Time Communication", "P2P Networking"],
-    github: "https://github.com/meghanasingareddy/Chatridge",
-  }
-];
+const ProjectPinCard = ({ proj, isFeaturedFirst, onSelect }: ProjectPinCardProps) => {
+  return (
+    <div
+      className={`pin-wrapper py-4 ${isFeaturedFirst ? "lg:col-span-2" : ""}`}
+      onClick={() => onSelect(proj)}
+    >
+      {/* 3D Pin floating stem & ripple (appears when card tilts back on hover) */}
+      <div className="pin-perspective" aria-hidden="true">
+        <div className="relative w-full h-full flex items-center justify-center">
+          {/* Top floating label pill */}
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[var(--bg-card-solid)] border border-[var(--olive-border)] shadow-md">
+              <span className="font-mono text-[11px] font-semibold text-[var(--fg)]">
+                Open {proj.title}
+              </span>
+              <ArrowUpRight size={12} className="text-[var(--olive)]" />
+            </div>
+          </div>
+
+          {/* Pulsing concentric rings at pin drop point */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div className="pin-ripple" />
+            <div className="pin-ripple" style={{ animationDelay: "1.2s" }} />
+            <div className="pin-ripple" style={{ animationDelay: "2.4s" }} />
+          </div>
+
+          {/* Vertical pin beam connecting pill to card center */}
+          <div
+            className="absolute left-1/2 bottom-1/2 -translate-x-1/2 w-[1.5px] h-[42%]"
+            style={{
+              background:
+                "linear-gradient(to bottom, transparent, var(--olive), var(--olive))",
+            }}
+          />
+          <div
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[var(--olive)] shadow-sm"
+          />
+        </div>
+      </div>
+
+      {/* Tilting Card Stage (falls back rotateX(40deg) on hover) */}
+      <article
+        className={`pin-card-stage surface-card group cursor-pointer overflow-hidden flex flex-col justify-between h-full ${
+          isFeaturedFirst ? "lg:grid lg:grid-cols-12" : ""
+        }`}
+      >
+        {/* Preview */}
+        <div
+          className={`relative overflow-hidden bg-[var(--bg-elevated)] border-b lg:border-b-0 ${
+            isFeaturedFirst
+              ? "lg:col-span-6 lg:border-r border-[var(--border-c)] aspect-[16/10] lg:aspect-auto lg:min-h-[300px]"
+              : "aspect-[16/10] border-b border-[var(--border-c)]"
+          }`}
+        >
+          {proj.image ? (
+            <img
+              src={proj.image}
+              alt={proj.title}
+              loading="lazy"
+              className="w-full h-full object-cover object-center"
+            />
+          ) : (
+            <DataDockPreview />
+          )}
+
+          <div className="absolute top-3.5 left-3.5 pointer-events-none">
+            <span className="font-mono text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#141413]/80 text-[#edebe4] backdrop-blur-sm border border-white/15">
+              {proj.number} · {proj.category}
+            </span>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div
+          className={`p-6 sm:p-7 flex flex-col justify-between ${
+            isFeaturedFirst ? "lg:col-span-6" : "flex-1"
+          }`}
+        >
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--olive)]">
+                {proj.tagline}
+              </span>
+              <span className="font-mono text-[11px] text-[var(--fg-3)]">
+                {proj.year}
+              </span>
+            </div>
+
+            <h3 className="font-display font-extrabold text-2xl text-[var(--fg)] group-hover:text-[var(--olive)] transition-colors mb-2.5">
+              {proj.title}
+            </h3>
+
+            <p className="text-sm text-[var(--fg-2)] leading-relaxed mb-4">
+              {proj.overview}
+            </p>
+
+            <div className="flex flex-wrap gap-1.5 mb-5">
+              {proj.tech.map((t) => (
+                <span key={t} className="proj-tag">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-[var(--border-c)] flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect(proj);
+              }}
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--fg)] hover:text-[var(--olive)] transition-colors"
+            >
+              Case Study
+              <ArrowUpRight size={14} />
+            </button>
+
+            <a
+              href={proj.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[var(--border-c)] text-xs font-mono text-[var(--fg-2)] hover:text-[var(--fg)] hover:border-[var(--olive-border)] transition-colors"
+            >
+              <Github size={13} />
+              Source
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+};
 
 export const Portfolio = () => {
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -110,122 +200,174 @@ export const Portfolio = () => {
     };
   }, [activeProject]);
 
+  const filteredProjects =
+    selectedCategory === "All"
+      ? projectsData
+      : projectsData.filter((p) => p.category === selectedCategory);
+
   return (
     <>
       <section id="projects" className="section">
         <div className="container-inner">
-          <div className="section-label reveal">SELECTED PROJECTS</div>
-          
-          <div className="flex flex-col">
-            {projects.map((proj, idx) => (
-              <div key={proj.id} className={`proj-item reveal ${idx % 2 !== 0 ? 'rev' : ''}`}>
-                
-                <div className="proj-info">
-                  <div className="proj-index">{proj.number}</div>
-                  <h3 className="proj-title">{proj.title}</h3>
-                  <div className="text-[var(--violet)] text-sm font-semibold mb-4 font-['Plus_Jakarta_Sans']">{proj.tagline}</div>
-                  
-                  <div className="proj-tags">
-                    {proj.tech.map((t) => (
-                      <span key={t} className="proj-tag">{t}</span>
-                    ))}
-                  </div>
-                  
-                  <button 
-                    className="mt-6 flex items-center gap-2 text-sm font-bold text-[var(--fg)] tracking-wide hover:text-[var(--violet)] transition-colors"
-                    onClick={() => setActiveProject(proj)}
-                  >
-                    VIEW CASE STUDY <ArrowUpRight size={16} />
-                  </button>
-                </div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <div className="section-label reveal">Projects</div>
+              <h2 className="h-display reveal d1">
+                Selected <span className="text-[var(--olive)]">Work</span>
+              </h2>
+            </div>
 
-                <div 
-                  className="proj-visual cursor-pointer group" 
-                  onClick={() => setActiveProject(proj)}
+            <div className="flex flex-wrap gap-2 reveal d2">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3.5 py-1.5 rounded-md font-mono text-xs transition-colors ${
+                    selectedCategory === cat
+                      ? "bg-[var(--olive)] text-[var(--btn-fg)] font-semibold"
+                      : "bg-[var(--bg-card)] text-[var(--fg-2)] border border-[var(--border-c)] hover:text-[var(--fg)] hover:border-[var(--olive-border)]"
+                  }`}
                 >
-                  <div className="proj-visual-inner w-full h-full overflow-hidden bg-[var(--bg-card)]">
-                    <img 
-                      src={proj.image} 
-                      alt={proj.title} 
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
-                    />
-                  </div>
-                </div>
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
 
-              </div>
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {filteredProjects.map((proj, idx) => {
+              const isFeaturedFirst =
+                selectedCategory === "All" && idx === 0 && filteredProjects.length % 2 === 1;
+
+              return (
+                <ProjectPinCard
+                  key={proj.id}
+                  proj={proj}
+                  isFeaturedFirst={isFeaturedFirst}
+                  onSelect={setActiveProject}
+                />
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Modal */}
+      {/* Case Study Modal */}
       {activeProject && (
-        <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && setActiveProject(null)}>
+        <div
+          className="modal-overlay"
+          onClick={(e) => e.target === e.currentTarget && setActiveProject(null)}
+        >
           <div className="modal-box">
-            <button className="modal-close" onClick={() => setActiveProject(null)}>
+            <button
+              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-lg bg-[#141413]/80 text-[#edebe4] border border-white/20 flex items-center justify-center hover:bg-[#141413] transition-colors"
+              onClick={() => setActiveProject(null)}
+              aria-label="Close modal"
+            >
               <X size={18} />
             </button>
-            
-            <div className="w-full h-64 sm:h-80 overflow-hidden bg-[var(--bg-card)] border-b border-[var(--border-c)]">
-              <img 
-                src={activeProject.image} 
-                alt={activeProject.title} 
-                className="w-full h-full object-cover object-center"
-              />
+
+            <div className="w-full h-56 sm:h-72 overflow-hidden bg-[var(--bg-elevated)] border-b border-[var(--border-c)]">
+              {activeProject.image ? (
+                <img
+                  src={activeProject.image}
+                  alt={activeProject.title}
+                  className="w-full h-full object-cover object-center"
+                />
+              ) : (
+                <DataDockPreview />
+              )}
             </div>
 
-            <div className="modal-content">
-              <div className="modal-section-label">CASE STUDY</div>
-              <h2 className="h-lg mb-4">{activeProject.title}</h2>
-              <p className="modal-body mb-6">{activeProject.overview}</p>
-              
-              <div className="flex gap-4 mb-8">
-                <a href={activeProject.github} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: "0.5rem 1rem", fontSize: "0.7rem" }}>
-                  <Github size={14} /> GITHUB
+            <div className="p-6 sm:p-8">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-[var(--olive-soft)] text-[var(--olive)] border border-[var(--olive-border)]">
+                  {activeProject.number} · {activeProject.category}
+                </span>
+                <span className="font-mono text-[11px] text-[var(--fg-3)]">
+                  {activeProject.year}
+                </span>
+              </div>
+
+              <h2 className="h-lg mb-2">{activeProject.title}</h2>
+              <p className="text-sm text-[var(--fg-2)] leading-relaxed mb-6">
+                {activeProject.overview}
+              </p>
+
+              <div className="flex flex-wrap gap-3 mb-7">
+                <a
+                  href={activeProject.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary !py-2 !px-4 !text-xs"
+                >
+                  <Github size={14} /> View on GitHub
                 </a>
                 {activeProject.live && (
-                  <a href={activeProject.live} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ padding: "0.5rem 1rem", fontSize: "0.7rem" }}>
-                    <ExternalLink size={14} /> LIVE DEMO
+                  <a
+                    href={activeProject.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ghost !py-2 !px-4 !text-xs"
+                  >
+                    <ExternalLink size={14} /> Live Demo
                   </a>
                 )}
               </div>
-              
-              <div className="modal-divider" />
-              
-              <div className="modal-two">
-                <div>
-                  <div className="modal-section-label">THE PROBLEM</div>
-                  <p className="modal-body">{activeProject.problem}</p>
+
+              <div className="h-px bg-[var(--border-c)] my-6" />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="p-4 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-c)]">
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--olive)] mb-2">
+                    Problem
+                  </div>
+                  <p className="text-sm text-[var(--fg-2)] leading-relaxed">
+                    {activeProject.problem}
+                  </p>
                 </div>
-                <div>
-                  <div className="modal-section-label">THE SOLUTION</div>
-                  <p className="modal-body">{activeProject.solution}</p>
+                <div className="p-4 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-c)]">
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--olive)] mb-2">
+                    Solution
+                  </div>
+                  <p className="text-sm text-[var(--fg-2)] leading-relaxed">
+                    {activeProject.solution}
+                  </p>
                 </div>
               </div>
-              
-              <div className="modal-divider" />
-              
-              <div className="mb-8">
-                <div className="modal-section-label">KEY FEATURES</div>
-                <div className="modal-feat mt-3">
+
+              <div className="h-px bg-[var(--border-c)] my-6" />
+
+              <div className="mb-6">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--olive)] mb-3">
+                  Key Features
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {activeProject.features.map((f, i) => (
-                    <div key={i} className="modal-feat-item">
-                      <div className="modal-feat-dot" />
+                    <div
+                      key={i}
+                      className="flex items-start gap-2.5 text-sm text-[var(--fg-2)]"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--olive)] mt-2 shrink-0" />
                       <span>{f}</span>
                     </div>
                   ))}
                 </div>
               </div>
-              
+
               <div>
-                <div className="modal-section-label">TECHNOLOGIES</div>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {activeProject.tech.map(t => (
-                    <span key={t} className="proj-tag">{t}</span>
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--olive)] mb-3">
+                  Technologies
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {activeProject.tech.map((t) => (
+                    <span key={t} className="proj-tag">
+                      {t}
+                    </span>
                   ))}
                 </div>
               </div>
-
             </div>
           </div>
         </div>

@@ -3,9 +3,11 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Portfolio from "@/components/Portfolio";
+import Journey from "@/components/Journey";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
+import ScrollProgress from "@/components/ScrollProgress";
 import useScrollReveal from "@/hooks/useScrollReveal";
 
 const Index = () => {
@@ -13,17 +15,14 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Subtle film-grain noise overlay */}
-      <div className="noise" aria-hidden="true" />
-
-      {/* Custom cursor (desktop only — disabled on touch via CSS) */}
+      <ScrollProgress />
       <CustomCursor />
-
       <Navigation />
       <Hero />
       <About />
       <Skills />
       <Portfolio />
+      <Journey />
       <Contact />
       <Footer />
     </div>

@@ -1,20 +1,50 @@
+import { profileInfo } from "@/data/portfolioData";
+
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
-  
+
   return (
-    <footer className="footer">
-      <div className="container-inner flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="font-['Plus_Jakarta_Sans'] font-bold text-sm tracking-wide">
-          S MEGHANA REDDY
+    <footer className="py-9 border-t border-[var(--border-c)]">
+      <div className="container-inner flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="font-display font-bold text-sm text-[var(--fg)]">
+          S Meghana Reddy<span className="text-[var(--olive)]">.</span>
         </div>
-        <div className="text-[var(--fg-3)] text-xs font-['Inter']">
-          © {currentYear}. ALL RIGHTS RESERVED.
+
+        <div className="font-mono text-xs text-[var(--fg-3)]">
+          © {currentYear} · All rights reserved
         </div>
-        <div className="flex gap-6 text-[var(--fg-3)] text-xs font-bold font-['Plus_Jakarta_Sans'] tracking-wider">
-          <a href="#home" className="hover:text-[var(--fg)] transition-colors">HOME</a>
-          <a href="#projects" className="hover:text-[var(--fg)] transition-colors">WORK</a>
-          <a href="https://leetcode.com/u/meghanasingareddy/" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--fg)] transition-colors">LEETCODE</a>
-          <a href="https://github.com/meghanasingareddy" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--fg)] transition-colors">GITHUB</a>
+
+        <div className="flex flex-wrap justify-center gap-5 font-mono text-xs text-[var(--fg-2)]">
+          <a href="#home" className="hover:text-[var(--olive)] transition-colors">
+            Home
+          </a>
+          <a href="#projects" className="hover:text-[var(--olive)] transition-colors">
+            Projects
+          </a>
+          <a
+            href={profileInfo.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[var(--olive)] transition-colors"
+          >
+            GitHub
+          </a>
+          <a
+            href={profileInfo.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[var(--olive)] transition-colors"
+          >
+            LeetCode
+          </a>
+          <a
+            href={profileInfo.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[var(--olive)] transition-colors"
+          >
+            LinkedIn
+          </a>
         </div>
       </div>
     </footer>

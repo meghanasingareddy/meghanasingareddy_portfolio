@@ -15,13 +15,6 @@ type Project = {
 // --- 2. Project Data ---
 const projectData: Project[] = [
   {
-    title: "DataDock (Statathon Project)",
-    description: "DataDock is a Statathon project that simplifies dataset analysis with clear visualizations and interactive features.",
-    tech: ["Python", "TypeScript", "Pandas", "Matplotlib", "Seaborn"],
-    github: "https://github.com/meghanasingareddy/DataDock",
-    live: "#",
-  },
-  {
     title: "AI-Powered Chatbot",
     description: "A customer service chatbot that uses natural language processing to understand and respond to user queries in real-time.",
     tech: ["React", "Python", "TensorFlow", "FastAPI"],

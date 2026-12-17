@@ -73,7 +73,9 @@ export default {
 				}
 			},
 			fontFamily: {
-				sans: ["Inter", "sans-serif"],
+				sans: ["Inter", "system-ui", "sans-serif"],
+				display: ["Plus Jakarta Sans", "sans-serif"],
+				mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
 				inter: ["Inter", "sans-serif"],
 			},
 			borderRadius: {

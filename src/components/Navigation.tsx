@@ -1,21 +1,23 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Github, Code2 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { profileInfo } from "@/data/portfolioData";
 
 const navItems = [
-  { label: "Work", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },
 ];
 
 const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState("#home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -28,7 +30,7 @@ const Navigation = () => {
           if (e.isIntersecting) setActive(`#${e.target.id}`);
         });
       },
-      { rootMargin: "-40% 0px -40% 0px" }
+      { rootMargin: "-40% 0px -45% 0px" }
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
@@ -43,57 +45,65 @@ const Navigation = () => {
   return (
     <>
       <nav className={`nav ${scrolled ? "scrolled" : ""}`}>
-        <div className="nav-inner">
+        <div className="container-inner h-16 flex items-center justify-between">
           <a
             href="#home"
             className="nav-logo"
-            onClick={(e) => { e.preventDefault(); scrollTo("#home"); }}
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo("#home");
+            }}
           >
-            MEGHANA<span>.</span>
+            Meghana Reddy<span className="text-[var(--olive)]">.</span>
           </a>
 
-          <div className="flex items-center gap-8">
-            <div className="hidden md:flex items-center gap-8">
-            <div className="nav-links">
-              {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className={`nav-link ${active === item.href ? "active" : ""}`}
-                  onClick={(e) => { e.preventDefault(); scrollTo(item.href); }}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-            <div className="flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
               <a
-                href="https://github.com/meghanasingareddy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nav-cta"
+                key={item.label}
+                href={item.href}
+                className={`nav-link ${active === item.href ? "active" : ""}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo(item.href);
+                }}
               >
-                GitHub ↗
+                {item.label}
               </a>
-              <a
-                href="https://leetcode.com/u/meghanasingareddy/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nav-cta"
-              >
-                LeetCode ↗
-              </a>
-            </div>
-            </div>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <a
+              href={profileInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              title="GitHub"
+              className="hidden sm:inline-flex items-center justify-center w-[2.15rem] h-[2.15rem] rounded-[0.5rem] border border-[var(--border-c)] text-[var(--fg-2)] hover:text-[var(--fg)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] transition-colors"
+            >
+              <Github size={15} />
+            </a>
+
+            <a
+              href={profileInfo.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LeetCode profile"
+              title="LeetCode"
+              className="hidden sm:inline-flex items-center justify-center w-[2.15rem] h-[2.15rem] rounded-[0.5rem] border border-[var(--border-c)] text-[var(--fg-2)] hover:text-[var(--fg)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] transition-colors"
+            >
+              <Code2 size={15} />
+            </a>
 
             <ThemeToggle />
+
             <button
-              className="md:hidden p-2 text-foreground"
+              className="md:hidden inline-flex items-center justify-center w-[2.15rem] h-[2.15rem] rounded-[0.5rem] border border-[var(--border-c)] text-[var(--fg)]"
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
-              style={{ cursor: "none", background: "none", border: "none" }}
             >
-              <Menu size={24} />
+              <Menu size={18} />
             </button>
           </div>
         </div>
@@ -102,20 +112,22 @@ const Navigation = () => {
       {menuOpen && (
         <div className="mob-menu">
           <button
-            className="absolute top-6 right-6 text-foreground"
+            className="absolute top-5 right-5 p-2 rounded-lg border border-[var(--border-c)] text-[var(--fg)]"
             onClick={() => setMenuOpen(false)}
             aria-label="Close menu"
-            style={{ cursor: "none", background: "none", border: "none" }}
           >
-            <X size={32} />
+            <X size={22} />
           </button>
 
-          <div className="flex flex-col gap-6">
-            {navItems.map((item, i) => (
+          <div className="font-mono text-xs uppercase tracking-widest text-[var(--olive)] mb-5">
+            Menu
+          </div>
+
+          <div className="flex flex-col gap-2">
+            {navItems.map((item) => (
               <button
                 key={item.label}
                 className="mob-nav-item"
-                style={{ animationDelay: `${i * 0.05}s` }}
                 onClick={() => scrollTo(item.href)}
               >
                 {item.label}
@@ -123,28 +135,20 @@ const Navigation = () => {
             ))}
           </div>
 
-          <div className="mt-16 flex flex-wrap gap-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href="https://github.com/meghanasingareddy"
+              href={profileInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-link"
+              className="btn-ghost"
             >
               GitHub ↗
             </a>
             <a
-              href="https://leetcode.com/u/meghanasingareddy/"
+              href={profileInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-link"
-            >
-              LeetCode ↗
-            </a>
-            <a
-              href="https://www.linkedin.com/in/meghana-reddy-singareddy-030527292/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav-link"
+              className="btn-ghost"
             >
               LinkedIn ↗
             </a>
